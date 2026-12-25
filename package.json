@@ -1,8 +1,22 @@
 {
-  "name": "calibro-site",
-  "private": true,
-  "description": "calibro.ae: static pages in public/, one Vercel function for the contact form (api/enquiry.js).",
+  "name": "calibro",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
   "dependencies": {
-    "nodemailer": "10.4.0"
-  }
+    "@tailwindcss/postcss": "^4.3.5",
+    "next": "^16.5.3",
+    "nodemailer": "^11.1.0",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
 }
