@@ -915,7 +915,7 @@ const addresses = [
   ],
 ];
 const studioEmbed =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7449433.170601661!2d48.65456428560672!3d24.262107568363962!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f13d719553d29%3A0xaa29551a50af861!2sCalibro%20Custom%20Furniture%20Dubai!5e0!3m2!1sen!2sae!4v1798229390258!5m2!1sen!2sae";
+  "https://www.google.com/maps?q=Calibro+Custom+Furniture+Dubai&z=14&output=embed";
 
 function Visit() {
   const [location, setLocation] = useState(0);
@@ -931,7 +931,7 @@ function Visit() {
       >
         Visit Us in Jebel Ali or Business Bay Office
       </Heading>
-      <div className="tw:grid tw:gap-8 tw:lg:grid-cols-[40%_1fr] tw:lg:gap-[3.1vw]">
+      <div className="tw:grid tw:gap-8 tw:lg:grid-cols-[40%_1fr] tw:lg:gap-x-[3.1vw] tw:lg:gap-y-0">
         <div>
           <dl className="tw:border-solid tw:border-0 tw:border-b tw:border-black/10">
             {[
@@ -997,21 +997,23 @@ function Visit() {
             </a>
           </div>
         </div>
-        <div className="tw:min-w-0">
-          <iframe
-            id="visit-map"
-            title={location === 0 ? "Calibro Custom Furniture Dubai — Jebel Ali studio" : "Bluebay Tower — Business Bay office"}
-            src={location === 0 ? studioEmbed : `https://www.google.com/maps?q=${query}&output=embed`}
-            width="600"
-            height="450"
-            className="tw:block tw:w-full tw:h-[clamp(280px,16.4vw,450px)] tw:border-0! tw:bg-[#ebeae7]"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
+        <div className="tw:min-w-0 tw:lg:contents">
+          <div className="tw:relative tw:min-w-0">
+            <iframe
+              id="visit-map"
+              title={location === 0 ? "Calibro Custom Furniture Dubai — Jebel Ali studio" : "Bluebay Tower — Business Bay office"}
+              src={location === 0 ? studioEmbed : `https://www.google.com/maps?q=${query}&output=embed`}
+              width="600"
+              height="450"
+              className="tw:block tw:w-full tw:h-[320px] tw:md:h-[400px] tw:lg:absolute tw:lg:inset-0 tw:lg:h-full tw:rounded-[16px] tw:border-0! tw:bg-[#ebeae7]"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
           <div
             className={
-              fine + " tw:flex tw:justify-between tw:gap-3 tw:mt-2 tw:flex-wrap"
+              fine + " tw:lg:col-start-2 tw:flex tw:justify-between tw:gap-3 tw:mt-2 tw:flex-wrap"
             }
           >
             <span>{destination}</span>
